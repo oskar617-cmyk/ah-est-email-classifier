@@ -3,6 +3,7 @@ import { exactOrigin, problem, requestJSON } from "./protocol.mjs";
 export function relayJSON({
   address,
   token,
+  accountScope,
   path,
   method,
   body,
@@ -15,7 +16,8 @@ export function relayJSON({
   if (
     typeof token !== "string" ||
     !token ||
-    !/^\/v1\/(ai|relay)\/[a-z0-9/?=_-]+$/.test(path)
+    !/^\/v1\/(ai|relay)\/[a-z0-9/?=_-]+$/.test(path) &&
+      path !== "/v1/relay/models?refresh=1&providers=all"
   )
     throw problem("invalid_request");
   return requestJSON(
@@ -25,6 +27,7 @@ export function relayJSON({
       credentials: "omit",
       headers: {
         authorization: "Bearer " + token,
+        ...(accountScope ? {"x-vaenyx-account": accountScope} : {}),
         ...(body === undefined ? {} : { "content-type": "application/json" }),
       },
       ...(body === undefined ? {} : { body: JSON.stringify(body) }),
