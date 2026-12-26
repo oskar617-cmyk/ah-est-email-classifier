@@ -10,7 +10,7 @@
 3. 消费端:ah-estimating 的 `js/runner.js` / `js/ai.js` / `js/classification.js` / `js/methods/` / `js/flywheel.js`
 
 ## 3. Current Snapshot
-源码版本 v0.41：使用 Core SDK 1.4.0，统一原生模型协议；没有自动模型重试或付费备用。原有认证、数据隔离和业务保护保留。只用本地合成数据验证，验收范围见 docs/ai-routing-2026-11-03.md。
+源码版本 v0.42：使用 Core SDK 1.9.0，统一原生模型协议；没有自动模型重试或付费备用。原有认证、数据隔离和业务保护保留。只用本地合成数据验证，验收范围见 docs/ai-routing-2026-11-03.md。
 
 ## 4. Hard Rules
 - API contract 与 ah-estimating 端锁定:改动必须两 repo 同步。
